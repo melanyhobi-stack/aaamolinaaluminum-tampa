@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AAA Molina Aluminium | Tampa, FL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --oro: #D4AF37;
+            --negro: #0a0a0a;
+            --blanco: #ffffff;
+            --gris: #1a1a1a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--negro);
+            color: var(--blanco);
+            scroll-behavior: smooth;
+        }
+
+        /* HEADER Y LOGO */
+        header {
+            background-color: rgba(0,0,0,0.95);
+            padding: 10px 5%;
+            position: fixed;
+            width: 90%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--oro);
+        }
+
+        .logo-img { height: 65px; width: auto; transition: 0.3s; }
+        .logo-img:hover { transform: scale(1.05); }
+
+        .nav-links { display: flex; align-items: center; gap: 20px; }
+        .nav-links a { color: white; text-decoration: none; font-size: 0.85em; transition: 0.3s; font-weight: 400; }
+        .nav-links a:hover { color: var(--oro); }
+
+        .lang-switch { 
+            cursor: pointer; 
+            color: var(--oro); 
+            font-weight: bold; 
+            border: 1px solid var(--oro); 
+            padding: 5px 12px; 
+            border-radius: 5px;
+            font-size: 0.8em;
+        }
+
+        /* INICIO (HERO) CON TU FOTO DE FONDO */
+        .hero {
+            height: 100vh;
+            /* SE USA TU IMAGEN LOCAL 'fondo.jpg' */
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('fondo.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-family: 'Bodoni Moda', serif; color: var(--oro); font-size: 3.8rem; margin-bottom: 10px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.3rem; max-width: 800px; margin-bottom: 35px; font-weight: 300; }
+
+        .btn-main {
+            background-color: var(--oro);
+            color: black;
+            padding: 18px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .btn-main:hover { background-color: white; transform: translateY(-3px); }
+
+        /* SECCIONES GENERALES */
+        section { padding: 90px 10%; }
+        h2 { text-align: center; color: var(--oro); font-family: 'Bodoni Moda', serif; font-size: 2.8rem; margin-bottom: 50px; }
+        
+        /* GALERÍA ORGANIZADA */
+        .cat-title {
+            border-left: 5px solid var(--oro);
+            padding-left: 15px;
+            margin: 45px 0 25px 0;
+            font-size: 1.6rem;
+            color: var(--blanco);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .item {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 4px;
+            border: 1px solid #222;
+        }
+
+        .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s ease;
+        }
+
+        .item:hover img { transform: scale(1.1); }
+
+        .tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(212, 175, 55, 0.9);
+            color: black;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 3px;
+        }
+
+        /* SOBRE NOSOTROS */
+        .about-text {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* CONTACTO */
+        .contact-card {
+            background: var(--gris);
+            padding: 50px;
+            border-radius: 15px;
+            border: 1px solid #333;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+        }
+
+        .contact-link { color: var(--oro); text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .contact-link:hover { color: white; }
+
+        /* WHATSAPP */
+        .ws-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+        .ws-float:hover { transform: scale(1.1); }
+
+        /* IDIOMAS */
+        .lang-en { display: none; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            header { flex-direction: column; height: auto; padding: 15px 5%; }
+            .nav-links { margin-top: 15px; gap: 10px; font-size: 0.75em; flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#"><img src="logo.png" alt="AAA Molina Logo" class="logo-img"></a>
+        <div class="nav-links">
+            <span class="lang-switch" onclick="changeLang()">EN | ES</span>
+            <a href="tel:+18135169299">📞 +1 813-516-9299</a>
+            <a href="mailto:aaamolinaaluminium@gmail.com" class="contact-link">📧 Email</a>
+            <a href="#contacto" class="btn-main lang-es" style="padding: 10px 15px; font-size: 0.8em;">Presupuesto</a>
+            <a href="#contacto" class="btn-main lang-en" style="padding: 10px 15px; font-size: 0.8em;">Free Quote</a>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h1 class="lang-es">AAA Molina Aluminium</h1>
+        <h1 class="lang-en">AAA Molina Aluminum</h1>
+        <p class="lang-es">Protección, diseño y confort. Especialistas en cerramientos de piscinas y terrazas en Tampa con 27 años de experiencia.</p>
+        <p class="lang-en">Protection, design, and comfort. Pool and terrace enclosure specialists in Tampa with 27 years of experience.</p>
+        <a href="https://wa.me/18135169299" class="btn-main lang-es">Consultar ahora</a>
+        <a href="https://wa.me/18135169299" class="btn-main lang-en">Inquire Now</a>
+    </section>
+
+    <section id="galeria">
+        <h2 class="lang-es">Galería de Trabajos</h2>
+        <h2 class="lang-en">Work Gallery</h2>
+
+        <div class="cat-title lang-es">Cerramientos de Piscinas</div>
+        <div class="cat-title lang-en">Pool Enclosures</div>
+        <div class="grid">
+            <div class="item"><img src="piscina1.jpg"><div class="tag">POOL #1</div></div>
+            <div class="item"><img src="piscina2.jpg"><div class="tag">POOL #2</div></div>
+            <div class="item"><img src="piscina3.jpg"><div class="tag">POOL #3</div></div>
+        </div>
+
+        <div class="cat-title lang-es">Terrazas y Porches</div>
+        <div class="cat-title lang-en">Terraces & Porches</div>
+        <div class="grid">
+            <div class="item"><img src="terraza1.jpg"><div class="tag">PATIO #1</div></div>
+            <div class="item"><img src="terraza2.jpg"><div class="tag">PATIO #2</div></div>
+            <div class="item"><img src="terraza3.jpg"><div class="tag">PATIO #3</div></div>
+        </div>
+
+        <div class="cat-title lang-es">Mallas Mosquiteras (Casas)</div>
+        <div class="cat-title lang-en">Insect Screen Protection</div>
+        <div class="grid">
+            <div class="item"><img src="casa1.jpg"><div class="tag">SCREEN #1</div></div>
+            <div class="item"><img src="casa2.jpg"><div class="tag">SCREEN #2</div></div>
+        </div>
+    </section>
+
+    <section id="nosotros" style="background-color: #050505;">
+        <h2 class="lang-es">Sobre Nosotros</h2>
+        <h2 class="lang-en">About Us</h2>
+        <div class="about-text">
+            <p class="lang-es">Ubicados en Tampa, Florida, somos expertos en estructuras de aluminio. Utilizamos materiales de primera calidad para garantizar que cada proyecto sea duradero y elegante. Nuestra prioridad es que disfrutes tu patio sin preocuparte por los insectos.</p>
+            <p class="lang-en">Located in Tampa, Florida, we are experts in aluminum structures. We use top-quality materials to ensure every project is durable and elegant. Our priority is for you to enjoy your backyard without worrying about insects.</p>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <h2 class="lang-es">Contacto</h2>
+        <h2 class="lang-en">Contact</h2>
+        <div class="contact-card">
+            <div style="flex: 1; min-width: 250px;">
+                <p><strong>📍 Tampa, Florida</strong></p>
+                <p>📧 Email: <a href="mailto:aaamolinaaluminium@gmail.com" class="contact-link">aaamolinaaluminium@gmail.com</a></p>
+                <p>📞 Phone 1: <a href="tel:+18135169299" style="color:white; text-decoration:none;">+1 813 516 9299</a></p>
+                <p>📞 Phone 2: <a href="tel:+18133775452" style="color:white; text-decoration:none;">+1 813 377 5452</a></p>
+            </div>
+            <div style="flex: 1; min-width: 250px; text-align: right;">
+                <p class="lang-es">Presupuestos sin compromiso.<br>Garantía según proyecto.</p>
+                <p class="lang-en">Free estimates.<br>Warranty based on project.</p>
+                <a href="https://wa.me/18135169299" class="btn-main">WhatsApp Direct</a>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/18135169299" class="ws-float" target="_blank">
+        <svg viewBox="0 0 32 32" style="width:38px; fill:white;"><path d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.481 2.025 7.788l-2.025 7.412 7.588-1.988c2.25 1.187 4.813 1.863 7.512 1.863 8.837 0 16-7.163 16-16s-7.163-16-16-16zM10.65 8.938c0.187 0 0.363 0.013 0.537 0.025 0.213 0.013 0.438 0.025 0.65 0.463 0.275 0.55 0.925 2.263 1.013 2.425 0.088 0.175 0.138 0.375 0.025 0.588-0.1 0.213-0.163 0.338-0.325 0.525s-0.338 0.425-0.475 0.575c-0.15 0.15-0.313 0.313-0.125 0.638s0.813 1.338 1.75 2.175c1.213 1.075 2.225 1.413 2.55 1.575 0.325 0.163 0.513 0.138 0.7-0.088s0.8-0.938 1.013-1.263c0.213-0.325 0.425-0.275 0.713-0.163s1.825 0.863 2.138 1.013c0.313 0.15 0.513 0.225 0.588 0.363 0.088 0.138 0.088 0.8-0.225 1.675s-1.813 1.413-2.5 1.463c-0.675 0.05-1.325-0.113-4.325-1.3-3.6-1.425-5.913-5.075-6.088-5.313s-1.45-1.925-1.45-3.675 0.913-2.613 1.238-2.963c0.325-0.35 0.713-0.438 0.938-0.438z"></path></svg>
+    </a>
+
+    <script>
+        let currentLang = 'es';
+        function changeLang() {
+            const es = document.querySelectorAll('.lang-es');
+            const en = document.querySelectorAll('.lang-en');
+            if (currentLang === 'es') {
+                es.forEach(el => el.style.display = 'none');
+                en.forEach(el => el.style.display = 'block');
+                currentLang = 'en';
+            } else {
+                es.forEach(el => el.style.display = 'block');
+                en.forEach(el => el.style.display = 'none');
+                currentLang = 'es';
+            }
+        }
+    </script>
+</body>
+</html>
